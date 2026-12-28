@@ -32,7 +32,7 @@ def select_image():
             if scale<1 :
                 newheight=int(height*scale)   
                 newwidht=int(width*scale)
-                pho=cv2.resize(pho,(newheight,newwidht))
+                pho = cv2.resize(pho, (newwidht, newheight))
             
             succes,phot=cv2.imencode(".ppm",pho)
             photo=tk.PhotoImage(data=phot.tobytes())
@@ -41,7 +41,7 @@ def select_image():
             global hsv
             hsv = cv2.cvtColor(pho, cv2.COLOR_BGR2HSV)
             pixpick.config(state='normal')
-def update_photo():
+def update_photo(value=None):
     global result,colmask
 
     if diff is None:
